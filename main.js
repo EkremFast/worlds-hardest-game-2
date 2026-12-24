@@ -55,7 +55,7 @@ function update() {
 }
 
 function draw() {
-	canvas.clearRect(0, 0, canvasWidth, canvasHeight);
+	canvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 	
 	if (state == "game") {
 		drawWalls_fill();
@@ -88,7 +88,6 @@ function draw() {
 	if (!mobile) {
         mobileControls();
     }
-	drawFullscreenButton();
 	drawBorder();
 
 	// debug
@@ -105,56 +104,7 @@ Math.floor(mouseX / TILE_SIZE) + ", " + Math.floor(mouseY / TILE_SIZE), 7, 60 + 
 }
 
 function measure() {
-	canvasWidth = (window.innerWidth > 0) ? window.innerWidth : screen.width;
-	canvasHeight = (window.innerHeight > 0) ? window.innerHeight : screen.height;
-
-	canvasElement.width = canvasWidth;
-	canvasElement.height = canvasHeight;
-
+	canvasWidth = CANVAS_WIDTH;
+	canvasHeight = CANVAS_HEIGHT;
 	calcOffset();
-}
-
-function goFullScreen() {
-    if(canvasElement.requestFullScreen)
-        canvasElement.requestFullScreen();
-    else if(canvasElement.webkitRequestFullScreen)
-        canvasElement.webkitRequestFullScreen();
-    else if(canvasElement.mozRequestFullScreen)
-        canvasElement.mozRequestFullScreen();
-    
-    FSOn = true;
-    measure();
-}
-
-function exitFullScreen() {
-    if (document.exitFullscreen)
-        document.exitFullscreen();
-    else if (document.webkitExitFullscreen)
-        document.webkitExitFullscreen();
-    else if (document.mozCancelFullScreen)
-        document.mozCancelFullScreen();
-    
-    FSOn = false;
-    measure();
-}
-
-function drawFullscreenButton() {
-	/*
-	canvas.fillStyle = "white";
-	canvas.font = cwh(30) + "px Arial";
-	canvas.textAlign = "center";
-	if (FSOn)
-		canvas.fillText("EXIT FULLSCREEN", cwh(CANVAS_WIDTH / 2) + os.x, cwh(CANVAS_HEIGHT - BAR_HEIGHT / 2 + BAR_TEXT_FIX) + os.y);
-	else
-		canvas.fillText("GO FULLSCREEN",  cwh(CANVAS_WIDTH / 2) + os.x, cwh(CANVAS_HEIGHT - BAR_HEIGHT / 2 + BAR_TEXT_FIX) + os.y);
-		
-	// fix fullscreen cancelled bug
-	if(window.innerWidth == screen.width && window.innerHeight == screen.height) {
-		if (!FSOn)
-			FSOn = true;
-	} else {
-		if (FSOn)
-			FSOn = false;
-	}
-	*/
 }
