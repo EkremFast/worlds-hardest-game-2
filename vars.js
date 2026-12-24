@@ -98,7 +98,6 @@ var loadedAssets = 0;
 const TOTAL_ASSETS = TOTAL_IMAGES + TOTAL_SOUNDS;
 
 
-var FSOn = false;
 var canvasWidth = 700;
 var canvasHeight = 500;
 var level = 1;
@@ -173,31 +172,52 @@ function ch(n) {
 }
 
 function cwh(n) {
-	var w = cw(n);
-	var h = ch(n);
-	return w > h ? h : w;
+	if (mobile) {
+		var w = cw(n);
+		var h = ch(n);
+		if (w > h)
+			return h;
+		else
+			return w;
+    } else {
+		return n;
+	}
 }
 
 function offset(x, y) {
-	if (x == null) x = 0;
-	if (y == null) y = 0;
-	this.x = x;
-	this.y = y;
+	if (mobile) {
+        if (x == null) {
+            x = 0;
+        }
+        if (y == null) {
+            y = 0;
+        }
+        this.x = x;
+        this.y = y;
+    } else {
+		this.x = 0;
+		this.y = 0;
+	}
 }
 
 var os = new offset();
 
 function calcOffset() {
-	var trueRatio = CANVAS_WIDTH / CANVAS_HEIGHT;
-	var curRatio = canvasWidth / canvasHeight;
+	if (mobile) {
+        var trueRatio = CANVAS_WIDTH / CANVAS_HEIGHT;
+        var curRatio = canvasWidth / canvasHeight;
 
-	if (curRatio > trueRatio) {
-		os.x = (canvasWidth - cwh(CANVAS_WIDTH)) / 2;
-		os.y = 0;
-	} else if (curRatio < trueRatio) {
-		os.x = 0;
-		os.y = (canvasHeight - cwh(CANVAS_HEIGHT)) / 2;
-	} else {
+        if (curRatio > trueRatio) {
+            os.x = (canvasWidth - cwh(CANVAS_WIDTH)) / 2;
+            os.y = 0;
+        } else if (curRatio < trueRatio) {
+            os.x = 0;
+            os.y = (canvasHeight - cwh(CANVAS_HEIGHT)) / 2;
+        } else {
+            os.x = 0;
+            os.y = 0;
+        }
+    } else {
 		os.x = 0;
 		os.y = 0;
 	}

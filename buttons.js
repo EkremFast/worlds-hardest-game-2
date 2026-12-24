@@ -13,7 +13,6 @@ var buttons = [
 //    ["mm_snayk",          518, 800,   0,  50, ["main_menu", "level_select", "finish"]],
     ["mm_mute",           550, 700, 450 , 490, ["main_menu", "level_select", "finish"]],
     ["bars_pause/menu",     0, 210, 450, 490, ["intermission", "game"]],
-    ["fs",                250, 550, 550, 600, ["preloader", "main_menu", "level_select", "finish", "game", "intermission"]],
     ["bars_mute",        550, 700, 450 , 490, ["intermission", "game"]],
     ["ig_resumeGame",     180, 620,  80, 145, ["intermission", "game"]],
     ["ig_mainMenu",       180, 620, 145, 195, ["intermission", "game"]],
@@ -239,16 +238,7 @@ function correctButtonsTerms(name) {
 }
 
 function clickButtons() {
-    if (onButton("fs")) {
-	    //playSFX(sfx_click);
-        //justClicked = true;
-        /*
-        if (FSOn)
-        	exitFullScreen();
-    	else
-        	goFullScreen();
-        */
-    } else if (onButton("pl_playGame")) {
+    if (onButton("pl_playGame")) {
 	    //playSFX(sfx_click);
 	    music.play();
         justClicked = true;

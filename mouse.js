@@ -1,19 +1,23 @@
 function getMousePos(evt) {
     var rect = canvasElement.getBoundingClientRect();
-    var scale = cwh(CANVAS_WIDTH) / CANVAS_WIDTH;
     return {
-        x: (evt.clientX - rect.left - os.x) / scale,
-        y: (evt.clientY - rect.top - os.y) / scale
+        x: (evt.clientX - rect.left) * CANVAS_WIDTH / rect.width,
+        y: (evt.clientY - rect.top) * CANVAS_HEIGHT / rect.height
     };
 }
 
-canvasElement.addEventListener("mousemove", function(evt) {
+function updateMousePos(evt) {
     var mousePos = getMousePos(evt);
-	mouseX = mousePos.x;
+    mouseX = mousePos.x;
     mouseY = mousePos.y;
+}
+
+canvasElement.addEventListener("mousemove", function(evt) {
+    updateMousePos(evt);
 }, false);
 
 canvasElement.addEventListener("mousedown", function(evt) {
+    updateMousePos(evt);
     mouseDown = true;
     clickButtons();
 }, false);
