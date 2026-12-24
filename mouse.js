@@ -1,8 +1,9 @@
 function getMousePos(evt) {
     var rect = canvasElement.getBoundingClientRect();
+    var scale = cwh(CANVAS_WIDTH) / CANVAS_WIDTH;
     return {
-        x: evt.clientX - rect.left,
-        y: evt.clientY - rect.top
+        x: (evt.clientX - rect.left - os.x) / scale,
+        y: (evt.clientY - rect.top - os.y) / scale
     };
 }
 

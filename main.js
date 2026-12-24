@@ -55,7 +55,7 @@ function update() {
 }
 
 function draw() {
-	canvas.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+	canvas.clearRect(0, 0, canvasWidth, canvasHeight);
 	
 	if (state == "game") {
 		drawWalls_fill();
@@ -105,15 +105,13 @@ Math.floor(mouseX / TILE_SIZE) + ", " + Math.floor(mouseY / TILE_SIZE), 7, 60 + 
 }
 
 function measure() {
-	if (mobile) {
-        canvasWidth = (window.innerWidth > 0) ? window.innerWidth : screen.width;
-        canvasHeight = (window.innerHeight > 0) ? window.innerHeight : screen.height;
+	canvasWidth = (window.innerWidth > 0) ? window.innerWidth : screen.width;
+	canvasHeight = (window.innerHeight > 0) ? window.innerHeight : screen.height;
 
-        canvasElement.width = canvasWidth;
-        canvasElement.height = canvasHeight;
+	canvasElement.width = canvasWidth;
+	canvasElement.height = canvasHeight;
 
-        calcOffset();
-    }
+	calcOffset();
 }
 
 function goFullScreen() {

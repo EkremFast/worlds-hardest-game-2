@@ -173,52 +173,31 @@ function ch(n) {
 }
 
 function cwh(n) {
-	if (mobile) {
-		var w = cw(n);
-		var h = ch(n);
-		if (w > h)
-			return h;
-		else
-			return w;
-    } else {
-		return n;
-	}
+	var w = cw(n);
+	var h = ch(n);
+	return w > h ? h : w;
 }
 
 function offset(x, y) {
-	if (mobile) {
-        if (x == null) {
-            x = 0;
-        }
-        if (y == null) {
-            y = 0;
-        }
-        this.x = x;
-        this.y = y;
-    } else {
-		this.x = 0;
-		this.y = 0;
-	}
+	if (x == null) x = 0;
+	if (y == null) y = 0;
+	this.x = x;
+	this.y = y;
 }
 
 var os = new offset();
 
 function calcOffset() {
-	if (mobile) {
-        var trueRatio = CANVAS_WIDTH / CANVAS_HEIGHT;
-        var curRatio = canvasWidth / canvasHeight;
+	var trueRatio = CANVAS_WIDTH / CANVAS_HEIGHT;
+	var curRatio = canvasWidth / canvasHeight;
 
-        if (curRatio > trueRatio) {
-            os.x = (canvasWidth - cwh(CANVAS_WIDTH)) / 2;
-            os.y = 0;
-        } else if (curRatio < trueRatio) {
-            os.x = 0;
-            os.y = (canvasHeight - cwh(CANVAS_HEIGHT)) / 2;
-        } else {
-            os.x = 0;
-            os.y = 0;
-        }
-    } else {
+	if (curRatio > trueRatio) {
+		os.x = (canvasWidth - cwh(CANVAS_WIDTH)) / 2;
+		os.y = 0;
+	} else if (curRatio < trueRatio) {
+		os.x = 0;
+		os.y = (canvasHeight - cwh(CANVAS_HEIGHT)) / 2;
+	} else {
 		os.x = 0;
 		os.y = 0;
 	}
